@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weatherly | Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="logo">
+                <i data-lucide="cloud-sun"></i>
+                <h2>Weatherly</h2>
+            </div>
+
+            <div class="search-area">
+
+                <div class="search-wrapper">
+
+                    <i data-lucide="search"></i>
+
+                    <input type="text" id="cityInput" placeholder="Search any city..." autocomplete="off">
+
+                    <div id="suggestions" class="suggestions"></div>
+
+                </div>
+
+                <button id="searchBtn" class="search-btn">
+                    Search
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATUS MESSAGE -->
+        <div id="message" class="message"></div>
+
+
+        <!-- MAIN WEATHER -->
+        <main>
+
+            <section class="welcome">
+
+                <div>
+                    <p class="small-heading">WEATHER DASHBOARD</p>
+                    <h1>Today's Weather</h1>
+                    <p id="currentDate">Loading date...</p>
+                </div>
+
+                <div class="live-status">
+                    <span class="live-dot"></span> Live Weather
+                </div>
+
+            </section>
+
+
+            <!-- CURRENT WEATHER CARD -->
+            <section class="main-weather card">
+
+                <div class="location-info">
+
+                    <div class="location-icon">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+
+                    <div>
+                        <h2 id="cityName">New Delhi</h2>
+                        <p id="countryName">India</p>
+                    </div>
+
+                </div>
+
+                <div class="current-content">
+
+                    <div class="temperature-area">
+
+                        <div class="weather-icon" id="mainIcon">
+                            <i data-lucide="sun"></i>
+                        </div>
+
+                        <div>
+                            <h1 id="temperature">--°C</h1>
+                            <p id="condition">Loading...</p>
+                        </div>
+
+                    </div>
+
+                    <div class="weather-summary">
+
+                        <p>Feels like</p>
+                        <h3 id="feelsLike">--°C</h3>
+
+                        <p id="weatherDescription">
+                            Weather information
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="sun-info">
+
+                    <div>
+                        <i data-lucide="sunrise"></i>
+                        <span>Sunrise</span>
+                        <strong id="sunrise">--:--</strong>
+                    </div>
+
+                    <div>
+                        <i data-lucide="sunset"></i>
+                        <span>Sunset</span>
+                        <strong id="sunset">--:--</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- WEATHER DETAILS -->
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Weather Highlights</h2>
+                    <p>Current atmospheric conditions</p>
+                </div>
+
+                <div class="highlights-grid">
+
+                    <div class="highlight-card card">
+                        <div class="highlight-top">
+                            <span>Humidity</span>
+                            <i data-lucide="droplets"></i>
+                        </div>
+                        <h2 id="humidity">--%</h2>
+                        <p>Relative humidity</p>
+                    </div>
+
+                    <div class="highlight-card card">
+                        <div class="highlight-top">
+                            <span>Wind Speed</span>
+                            <i data-lucide="wind"></i>
+                        </div>
+                        <h2 id="wind">-- km/h</h2>
+                        <p>Current wind speed</p>
+                    </div>
+
+                    <div class="highlight-card card">
+                        <div class="highlight-top">
+                            <span>Pressure</span>
+                            <i data-lucide="gauge"></i>
+                        </div>
+                        <h2 id="pressure">-- hPa</h2>
+                        <p>Sea level pressure</p>
+                    </div>
+
+                    <div class="highlight-card card">
+                        <div class="highlight-top">
+                            <span>Visibility</span>
+                            <i data-lucide="eye"></i>
+                        </div>
+                        <h2 id="visibility">-- km</h2>
+                        <p>Atmospheric visibility</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- HOURLY FORECAST -->
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>Hourly Forecast</h2>
+                    <p>Weather for the upcoming hours</p>
+                </div>
+
+                <div class="hourly-container card" id="hourlyForecast">
+
+                    <p>Loading hourly forecast...</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- 7 DAY FORECAST -->
+            <section class="section">
+
+                <div class="section-heading">
+                    <h2>7-Day Forecast</h2>
+                    <p>Upcoming weather conditions</p>
+                </div>
+
+                <div class="weekly-container card" id="weeklyForecast">
+
+                    <p>Loading weekly forecast...</p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="logo">
+                <i data-lucide="cloud-sun"></i>
+                <h3>Weatherly</h3>
+            </div>
+
+            <p>
+                Weather data powered by Open-Meteo API.
+            </p>
+
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
